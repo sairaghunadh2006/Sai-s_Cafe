@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sai's Cafe | Coffee and snacks</title>
+<meta name="description" content="Sai's Cafe serves filter coffee, espresso drinks and fresh snacks.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Figtree:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --teal: #0e4b48;
+    --milk: #eef3ef;
+    --marigold: #f4ac20;
+    --coffee: #2f1a12;
+    --rose: #b92f55;
+    --display: "Bricolage Grotesque", "Segoe UI", sans-serif;
+    --body: "Figtree", "Segoe UI", sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { font-family: var(--body); font-size: 1.0625rem; line-height: 1.6; background: var(--milk); color: var(--coffee); }
+  a { color: inherit; }
+  :focus-visible { outline: 3px solid var(--rose); outline-offset: 3px; }
+  .wrap { width: min(1120px, 100% - 40px); margin-inline: auto; }
+  h1, h2, h3 { font-family: var(--display); line-height: 1.05; }
+  h2 { font-size: clamp(2.2rem, 5vw, 3.5rem); font-weight: 800; letter-spacing: -.02em; }
+
+  /* Top and hero */
+  .top { background: var(--teal); color: var(--milk); }
+  nav { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; padding-block: 20px; }
+  .brand { font-family: var(--display); font-weight: 800; font-size: 1.35rem; text-decoration: none; }
+  nav ul { display: flex; gap: 28px; list-style: none; }
+  nav ul a { text-decoration: none; }
+  nav ul a:hover { text-decoration: underline; text-underline-offset: 6px; }
+
+  .hero { display: grid; grid-template-columns: 1.1fr .9fr; gap: 48px; align-items: center; padding-block: 48px 88px; }
+  h1 { font-size: clamp(4.5rem, 13vw, 10rem); font-weight: 800; letter-spacing: -.03em; line-height: .88; color: var(--marigold); }
+  .intro { max-width: 32ch; margin-block: 28px 32px; font-size: 1.3rem; }
+  .btn { display: inline-block; padding: 14px 26px; border-radius: 999px; font-weight: 600; text-decoration: none; border: 2px solid var(--marigold); }
+  .btn.solid { background: var(--marigold); color: var(--coffee); }
+  .actions { display: flex; flex-wrap: wrap; gap: 14px; }
+
+  /* The glass */
+  .pour { text-align: center; }
+  .glass { width: min(240px, 70%); height: 320px; margin-inline: auto; clip-path: polygon(0 0, 100% 0, 84% 100%, 16% 100%); background: rgba(238,243,239,.14); display: flex; flex-direction: column-reverse; }
+  .layer { height: 0; transition: height .5s ease; }
+  .coffee { background: #3d1f12; }
+  .choc { background: #6e3524; }
+  .water { background: #84472a; }
+  .milk { background: #d9ab7c; }
+  .foam { background: #f7ead3; }
+  .icecream { background: #fff7df; }
+  .drink-name { font-family: var(--display); font-weight: 800; font-size: 1.8rem; margin-top: 18px; }
+  .recipe { min-height: 3.2em; max-width: 36ch; margin: 4px auto 16px; font-size: 1rem; }
+  .picker { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+  .picker button { font: inherit; font-size: .95rem; cursor: pointer; padding: 7px 16px; border-radius: 999px; border: 1px solid rgba(238,243,239,.5); background: transparent; color: var(--milk); }
+  .picker button[aria-pressed="true"] { background: var(--milk); border-color: var(--milk); color: var(--teal); font-weight: 600; }
+
+  /* Menu */
+  section.block { padding-block: 88px; }
+  .cols { display: grid; grid-template-columns: repeat(2, 1fr); gap: 56px 72px; margin-top: 48px; }
+  .cols h3 { font-size: 1.6rem; color: var(--rose); padding-bottom: 12px; border-bottom: 3px solid var(--coffee); }
+  .cols ul { list-style: none; }
+  .cols li { display: grid; grid-template-columns: 1fr auto; column-gap: 16px; padding-block: 14px; border-bottom: 1px solid rgba(47,26,18,.18); }
+  .cols li b { font-weight: 600; font-size: 1.15rem; }
+  .cols li span { grid-column: 1; font-size: .95rem; opacity: .8; }
+  .cols li data { grid-column: 2; grid-row: 1; font-weight: 600; font-variant-numeric: tabular-nums; }
+
+  /* About */
+  .about { background: var(--marigold); }
+  .about p { max-width: 58ch; margin-top: 20px; font-size: 1.25rem; }
+
+  /* Visit */
+  .visit { display: grid; grid-template-columns: repeat(2, 1fr); gap: 56px 72px; }
+  table { width: 100%; border-collapse: collapse; margin-top: 24px; }
+  td { padding-block: 10px; border-bottom: 1px solid rgba(47,26,18,.18); }
+  td:last-child { text-align: right; }
+  address { font-style: normal; margin-block: 24px; }
+
+  footer { background: var(--coffee); color: var(--milk); padding-block: 32px; }
+
+  @media (max-width: 800px) {
+    .hero, .cols, .visit { grid-template-columns: 1fr; }
+    .hero { padding-block: 32px 64px; }
+    section.block { padding-block: 64px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .layer { transition: none; }
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <nav class="wrap" aria-label="Main">
+    <a class="brand" href="#">Sai's Cafe</a>
+    <ul>
+      <li><a href="#menu">Menu</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#visit">Visit</a></li>
+    </ul>
+  </nav>
+
+  <div class="wrap hero">
+    <div>
+      <h1>Sai's<br>Cafe</h1>
+      <p class="intro">Fresh coffee, warm snacks and a table you can stay at for a while.</p>
+      <div class="actions">
+        <a class="btn solid" href="#menu">See the menu</a>
+        <a class="btn" href="#visit">Find us</a>
+      </div>
+    </div>
+
+    <div class="pour">
+      <div class="glass" aria-hidden="true">
+        <div class="layer coffee"></div>
+        <div class="layer choc"></div>
+        <div class="layer water"></div>
+        <div class="layer milk"></div>
+        <div class="layer foam"></div>
+        <div class="layer icecream"></div>
+      </div>
+      <div aria-live="polite">
+        <p class="drink-name" id="drink-name">Filter coffee</p>
+        <p class="recipe" id="recipe"></p>
+      </div>
+      <div class="picker" role="group" aria-label="Choose a drink to see what goes in it"></div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="block" id="menu">
+    <div class="wrap">
+      <h2>Menu</h2>
+      <div class="cols">
+        <div>
+          <h3>Coffee</h3>
+          <ul>
+            <li><b>Filter coffee</b><span>Strong decoction with hot, frothy milk</span><data value="40">₹40</data></li>
+            <li><b>Espresso</b><span>A short, intense shot</span><data value="90">₹90</data></li>
+            <li><b>Americano</b><span>Espresso topped up with hot water</span><data value="110">₹110</data></li>
+            <li><b>Cappuccino</b><span>Espresso, steamed milk and thick foam</span><data value="140">₹140</data></li>
+            <li><b>Latte</b><span>Espresso with plenty of steamed milk</span><data value="150">₹150</data></li>
+            <li><b>Mocha</b><span>Espresso, chocolate and milk</span><data value="170">₹170</data></li>
+            <li><b>Cold coffee</b><span>Blended and chilled, with ice cream</span><data value="160">₹160</data></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Snacks and bakes</h3>
+          <ul>
+            <li><b>Butter bun</b><span>Toasted on the griddle</span><data value="50">₹50</data></li>
+            <li><b>Veg puff</b><span>Flaky pastry with spiced vegetables</span><data value="40">₹40</data></li>
+            <li><b>Grilled sandwich</b><span>Vegetables, cheese and green chutney</span><data value="120">₹120</data></li>
+            <li><b>Banana bread</b><span>Thick slice, served warm</span><data value="90">₹90</data></li>
+            <li><b>Chocolate brownie</b><span>Dense and fudgy</span><data value="110">₹110</data></li>
+            <li><b>Masala chai</b><span>For the friend who doesn't drink coffee</span><data value="30">₹30</data></li>
+            <li><b>Hot chocolate</b><span>Rich cocoa and steamed milk</span><data value="150">₹150</data></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block about" id="about">
+    <div class="wrap">
+      <h2>Your neighbourhood cup</h2>
+      <p>Sai's Cafe is a place for the quick coffee before work and the long one with friends. We make each cup when you order it, so tell us how strong and how sweet you like it.</p>
+    </div>
+  </section>
+
+  <section class="block" id="visit">
+    <div class="wrap visit">
+      <div>
+        <h2>Opening hours</h2>
+        <table>
+          <tr><td>Monday to Friday</td><td>7:00 am to 9:00 pm</td></tr>
+          <tr><td>Saturday</td><td>8:00 am to 10:00 pm</td></tr>
+          <tr><td>Sunday</td><td>8:00 am to 9:00 pm</td></tr>
+        </table>
+      </div>
+      <div>
+        <h2>Find us</h2>
+        <!-- Replace the address and phone number with your own -->
+        <address>
+          [Shop number and street]<br>
+          [Area, city and PIN code]<br>
+          Phone: [your phone number]
+        </address>
+        <a class="btn solid" href="https://www.google.com/maps/search/?api=1&query=Sai%27s+Cafe" target="_blank" rel="noopener">Open in Google Maps</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">© <span id="year">2026</span> Sai's Cafe</div>
+</footer>
+
+<script>
+  // Each drink: description, then the share of the glass (%) for each layer
+  const drinks = {
+    "Filter coffee": ["Decoction, hot milk and a head of froth.", { coffee: 25, milk: 50, foam: 15 }],
+    "Espresso":      ["Just coffee. Small and strong.", { coffee: 22 }],
+    "Americano":     ["Espresso and hot water.", { coffee: 22, water: 62 }],
+    "Cappuccino":    ["Equal parts espresso, steamed milk and foam.", { coffee: 28, milk: 28, foam: 30 }],
+    "Latte":         ["Espresso, lots of milk, a little foam.", { coffee: 18, milk: 62, foam: 10 }],
+    "Mocha":         ["Espresso, chocolate, milk and foam.", { coffee: 22, choc: 20, milk: 35, foam: 12 }],
+    "Cold coffee":   ["Chilled coffee and milk with a scoop of ice cream.", { coffee: 18, milk: 52, icecream: 22 }]
+  };
+
+  const picker = document.querySelector(".picker");
+
+  function show(name) {
+    const [text, parts] = drinks[name];
+    document.querySelectorAll(".layer").forEach(layer => {
+      layer.style.height = (parts[layer.classList[1]] || 0) + "%";
+    });
+    document.getElementById("drink-name").textContent = name;
+    document.getElementById("recipe").textContent = text;
+    picker.querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", b.textContent === name));
+  }
+
+  Object.keys(drinks).forEach(name => {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.textContent = name;
+    button.addEventListener("click", () => show(name));
+    picker.appendChild(button);
+  });
+
+  show("Filter coffee");
+  document.getElementById("year").textContent = new Date().getFullYear();
+</script>
+</body>
+</html>

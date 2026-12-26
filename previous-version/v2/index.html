@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sai's Cafe | Coffee and snacks</title>
+  <meta name="description" content="Sai's Cafe is a neighbourhood coffee and snacks spot: filter coffee, espresso drinks and warm bakes.">
+  <link rel="icon" href="data:,">
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="#top">Sai's Cafe</a>
+    <nav aria-label="Main">
+      <a href="#menu">Menu</a>
+      <a href="#about">About</a>
+      <a href="#visit">Visit</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="stage" aria-label="Sai's Cafe and our coffee">
+      <div class="stage-pin">
+        <div class="panels">
+          <div class="panel intro is-on">
+            <h1>Sai's<br> Cafe</h1>
+            <p>Fresh coffee, warm snacks and a table you can stay at for a while.</p>
+            <div class="actions">
+              <a class="btn solid" href="#menu">See the menu</a>
+              <a class="btn" href="#visit">Find us</a>
+            </div>
+          </div>
+          <div class="panel build">
+            <h2>What goes in your glass</h2>
+            <ol class="layers"></ol>
+          </div>
+        </div>
+
+        <div class="product">
+          <div class="scene">
+            <canvas aria-hidden="true"></canvas>
+          </div>
+          <div class="caption" aria-live="polite">
+            <p class="drink-name"></p>
+            <p class="recipe"></p>
+          </div>
+          <div class="picker" role="group" aria-label="Choose a drink"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="menu" id="menu">
+      <div class="wrap">
+        <h2>Menu</h2>
+        <p class="menu-help">Add what you'd like, then send your order to us on WhatsApp.</p>
+        <div class="cols"></div>
+      </div>
+    </section>
+
+    <section class="about" id="about">
+      <div class="wrap">
+        <h2>Your neighbourhood cup</h2>
+        <p>Sai's Cafe is a place for the quick coffee before work and the long one with friends. We make each cup when you order it, so tell us how strong and how sweet you like it.</p>
+      </div>
+    </section>
+
+    <section class="visit" id="visit">
+      <div class="wrap visit-grid">
+        <div>
+          <h2>Opening hours</h2>
+          <table>
+            <tr><th scope="row">Monday to Friday</th><td>7:00 am to 9:00 pm</td></tr>
+            <tr><th scope="row">Saturday</th><td>8:00 am to 10:00 pm</td></tr>
+            <tr><th scope="row">Sunday</th><td>8:00 am to 9:00 pm</td></tr>
+          </table>
+        </div>
+        <div>
+          <h2>Find us</h2>
+          <address></address>
+          <a class="btn solid" id="maps" target="_blank" rel="noopener">Open in Google Maps</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer><div class="wrap">© 2026 Sai's Cafe • Concept website</div></footer>
+
+  <div class="order" hidden>
+    <p><span class="order-count"></span> <strong class="order-total"></strong></p>
+    <button type="button" class="order-clear">Clear</button>
+    <a class="btn solid order-send" target="_blank" rel="noopener">Order on WhatsApp</a>
+  </div>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

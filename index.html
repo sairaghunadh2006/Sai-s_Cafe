@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en" class="loading">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#0E4B48">
+  <title>Sai's Cafe</title>
+  <meta name="description" content="Fresh coffee, warm snacks and a table you can stay at for a while.">
+  <link rel="icon" href="data:,">
+  <style>
+    html { background: #0E4B48; color: #EEF3EF; }
+    #loader { position: fixed; inset: 0; z-index: 30; display: grid; place-content: center; justify-items: center; gap: 18px; background: #0E4B48; font: 700 1.5rem system-ui, sans-serif; font-variant-numeric: tabular-nums; transition: opacity .7s, visibility .7s; }
+    #loader svg { width: 110px; height: 144px; }
+    html:not(.loading) #loader { opacity: 0; visibility: hidden; }
+  </style>
+</head>
+<body>
+  <div id="loader" role="status">
+    <svg viewBox="0 0 110 144" aria-hidden="true">
+      <clipPath id="inside"><path d="M8 6H102L88 138H22Z"/></clipPath>
+      <g clip-path="url(#inside)">
+        <rect id="l-coffee" x="0" y="138" width="110" height="0" fill="#35180b"/>
+        <rect id="l-milk" x="0" y="138" width="110" height="0" fill="#b98255"/>
+        <rect id="l-foam" x="0" y="138" width="110" height="0" fill="#efd9b0"/>
+      </g>
+      <path d="M8 6L22 138H88L102 6" fill="none" stroke="#EEF3EF" stroke-width="3" stroke-linejoin="round"/>
+    </svg>
+    <span id="percent">0%</span>
+  </div>
+
+  <canvas id="scene" aria-hidden="true"></canvas>
+  <div id="scrim" aria-hidden="true"></div>
+
+  <header class="top">
+    <a class="brand" href="#hero">Sai's Cafe</a>
+    <nav aria-label="Main">
+      <a href="#menu">Menu</a>
+      <a href="#about">About</a>
+      <button type="button" id="sound" aria-pressed="false">Sound off</button>
+      <a class="btn solid small" href="#visit">Find us</a>
+    </nav>
+    <div class="brew" aria-hidden="true"><i></i><span>0 ml</span></div>
+  </header>
+
+  <main>
+    <section id="hero" data-from="0" data-to="0">
+      <div class="pin">
+        <div class="copy">
+          <h1 class="ln">Sai's Cafe</h1>
+          <p class="lead ln">Fresh coffee, warm snacks and a table you can stay at for a while.</p>
+          <div class="actions ln">
+            <a class="btn solid" href="#menu">See the menu</a>
+            <a class="btn" href="#visit">Find us</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="pour" data-from="1" data-to="1" aria-label="Choose a drink">
+      <div class="pin">
+        <div class="copy">
+          <div class="picker ln" role="group" aria-label="Choose a drink"></div>
+          <ol class="layers ln"></ol>
+        </div>
+      </div>
+    </section>
+
+    <section id="menu" data-from="2" data-to="3">
+      <div class="pin">
+        <div class="board">
+          <h2 class="ln">Menu</h2>
+          <div class="cols"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="about" data-from="4" data-to="5">
+      <div class="pin">
+        <div class="copy">
+          <h2 class="ln">Your neighbourhood cup</h2>
+          <p class="lead ln">Sai's Cafe is a place for the quick coffee before work and the long one with friends. We make each cup when you order it, so tell us how strong and how sweet you like it.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="visit" data-from="6" data-to="6">
+      <div class="copy">
+        <h2 class="ln">Opening hours</h2>
+        <ul class="hours ln">
+          <li>Monday to Friday: <span>7:00 am to 9:00 pm</span></li>
+          <li>Saturday: <span>8:00 am to 10:00 pm</span></li>
+          <li>Sunday: <span>8:00 am to 9:00 pm</span></li>
+        </ul>
+        <address class="ln"></address>
+        <p class="ln"><a class="btn solid" id="maps" target="_blank" rel="noopener">Open in Google Maps</a></p>
+        <footer class="ln">© 2026 Sai's Cafe. Concept website.</footer>
+      </div>
+    </section>
+  </main>
+
+  <div class="order" hidden>
+    <p><span class="order-count"></span> <strong class="order-total"></strong></p>
+    <button type="button" class="order-clear">Clear</button>
+    <a class="btn solid order-send" target="_blank" rel="noopener">Order on WhatsApp</a>
+  </div>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
